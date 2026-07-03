@@ -1,0 +1,72 @@
+
+// Функція для обчислення адаптивного розміру шрифту на основі мінімального та максимального значень, а також ширини вікна перегляду.
+// Вона використовує CSS функцію `clamp()` для забезпечення адаптивності шрифту.
+
+@function fluid($min, $max, $min-width: 375, $max-width: 1280) {
+  $slope: calc(($max - $min) / ($max-width - $min-width));
+  $intercept: calc($min - $slope * $min-width);
+
+  @return clamp(
+    #{$min}px,
+    calc(#{$intercept}px + #{($slope * 100)}vw),
+    #{$max}px
+  );
+}
+
+/* Font size */
+
+.text-xs {
+  font-size: fluid(14, 16);
+}
+
+.text-sm {
+  font-size: fluid(14, 18);
+}
+
+.text-base {
+    font-size: fluid(16, 20);
+}
+
+.text-lg {
+  font-size: fluid(20, 24);
+}
+
+.text-xl {
+  font-size: fluid(20, 28);
+}
+
+.text-2xl {
+    font-size: fluid(23, 36);
+}
+
+/* Line height */
+
+.leading-tight {
+  line-height: 1;
+}
+
+.leading-normal {
+  line-height: 1.2;
+}
+
+.leading-relaxed {
+  line-height: 1.3;
+}
+
+/* Font weight */
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
